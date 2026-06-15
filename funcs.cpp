@@ -40,6 +40,14 @@ Priority StrToPrior(const std::string& str){
 
 }
 
+std::string PriorToStr(const Priority& prior){
+    if(prior==Priority::EASY) return "EASY";
+    if(prior==Priority::MEDIUM) return "MEDIUM";
+    if(prior==Priority::HARD) return "HARD";
+    if(prior==Priority::CRITICAL) return "CRITICAL";
+
+}
+
 void StrToPat(const std::string& str, Patient& p){
     std::string buff;
     std::stringstream ss(str);
@@ -79,5 +87,26 @@ T pop(Stack<T>&s){
     s.top=ptr;
     s.size-=1;
     return a;
+}
+
+void PriorSort(size_t n, std::string& str, Stack<Patient> s){
+    for(int i=0;i<n;++i){
+        Patient p;
+        StrToPat(str,p);
+        push(s, p);
+    }
+}
+
+void PatToStr(std::string str,const Patient& p){
+    std::stringstream ss(str);
+    std::string buff=PriorToStr(p.priority);
+    ss<<p.name<<' '<<p.time<<' '<<buff<<'\n';
+    
+}
+
+void QueueToStr(size_t n, Stack<Patient>& s, std::string& str){
+    for(int i=0; i<n;++i){
+        PatToStr(str,pop(s));
+    }
 }
 
